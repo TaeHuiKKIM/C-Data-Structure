@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_VERTICES 21
+#define MAX_EDGES (MAX_VERTICES*(MAX_VERTICES-1))/2
+
+typedef struct {
+	int u;
+	int v;
+	int weight;
+}Edge;
+
+int main(void) {
+	FILE* file;
+	int n;
+	Edge edges[MAX_EDGES];
+	int edge_count = 0;
+
+	if (fopen_s(&file, "in.txt", "r") != 0)return 1;
+
+	if (fscanf(file, "%d", &n) == EOF) {
+		fclose(file);
+		return 1;
+	}
+
+	for (int i = 1; i <= n; i++) {
+		for (int j = i + 1; j <= n; j++) {
+			int weight;
+			fscanf_s(file, "%d", &weight);
+
+			if (weight > 0) {
+				edges[edge_count].u = i;
+				edges[edge_count].v = j;
+				edges[edge_count].weight = weight;
+				edge_count++;
+			}
+		}
+	}
+	fclose(file);
+
+	for (int i = 1; i < edge_count; i++) {
+		Edge key = edges[i];
+		int j = i - 1;
+
+		while (j >= 0 && edges[j].weight > key.weight) {
+			edges[j + 1] = edges[j];
+			j--;
+		}
+		edges[j + 1] = key;
+	}
+}
