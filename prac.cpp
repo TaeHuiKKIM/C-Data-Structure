@@ -1,51 +1,38 @@
 #include <stdio.h>
 #include <stdlib.h>
+#define SWAP(x,y,z) ((z)=(x), (x)=(y), (y)=(z))
+int getHeight(Node* root) {
+	if (root == NULL) return 0;
+	int left = getHeight(root->leftChild);
+	int right = getHeight(root->rightChild);
+	if (left > right) return left + 1;
+	else return right + 1;
+}
 
-#define MAX_VERTICES 21
-#define MAX_EDGES (MAX_VERTICES*(MAX_VERTICES-1))/2
+void adjust(element a[], int root, int n, int key) {
+	element temp = a[root];
+	int child = root % 2 + 1;
 
-typedef struct {
-	int u;
-	int v;
-	int weight;
-}Edge;
+	while (chil < n) {
 
-int main(void) {
-	FILE* file;
-	int n;
-	Edge edges[MAX_EDGES];
-	int edge_count = 0;
-
-	if (fopen_s(&file, "in.txt", "r") != 0)return 1;
-
-	if (fscanf(file, "%d", &n) == EOF) {
-		fclose(file);
-		return 1;
 	}
+}
 
-	for (int i = 1; i <= n; i++) {
-		for (int j = i + 1; j <= n; j++) {
-			int weight;
-			fscanf_s(file, "%d", &weight);
+void quickSort(element a[], int left, int right) {
+	int i, j;
+	element pivot, temp;
+	i = left;
+	j = (left + right) / 2;
+	pivot = a[left];
 
-			if (weight > 0) {
-				edges[edge_count].u = i;
-				edges[edge_count].v = j;
-				edges[edge_count].weight = weight;
-				edge_count++;
-			}
-		}
+
+	while (i < j) {
+		while (a[pivot].data > a[i].data) i++;
+		while (a[pivot].data < a[j].data) j--;
+		if (i < j) SWAP(a[i], a[j], temp);
 	}
-	fclose(file);
+	SWAP(a[pivot], a[j], temp);
 
-	for (int i = 1; i < edge_count; i++) {
-		Edge key = edges[i];
-		int j = i - 1;
-
-		while (j >= 0 && edges[j].weight > key.weight) {
-			edges[j + 1] = edges[j];
-			j--;
-		}
-		edges[j + 1] = key;
-	}
+	quickSort(a, left, j - 1);
+	quickSort(a, j + 1, right);
 }

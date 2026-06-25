@@ -22,7 +22,7 @@
     <Text Include="search.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ds19_김태희.cpp">
+    <ClCompile Include="ds23_김태희.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>

@@ -134,7 +134,7 @@
     <Text Include="search.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ds19_김태희.cpp" />
+    <ClCompile Include="ds23_김태희.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

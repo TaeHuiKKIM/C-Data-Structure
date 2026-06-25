@@ -44,11 +44,47 @@ void levelOrderTraversal(Node* root) {
 	printf("\n");
 }
 
+int searchLevel(Node* root, int target, int level) {
+	if (root == NULL) {
+		return -1;
+	}
+
+	if (root->data == target) {
+		return level;
+	}
+	else if (target < root->data) {
+		return searchLevel(root->left, target, level + 1);
+	}
+	else {
+		return searchLevel(root->right, target, level + 1);
+	}
+}
+
 void freeTree(Node* root) {
 	if (root != NULL) {
 		freeTree(root->left);
 		freeTree(root->right);
 		free(root);
+	}
+}
+
+// 트리의 높이를 반환하는 재귀 함수
+int getHeight(Node* root) {
+	// 1. Base case: 노드가 없으면(NULL) 높이는 0
+	if (root == NULL) {
+		return 0;
+	}
+
+	// 2. 왼쪽 자식 트리와 오른쪽 자식 트리의 높이를 재귀적으로 계산
+	int leftHeight = getHeight(root->left);
+	int rightHeight = getHeight(root->right);
+
+	// 3. 둘 중 더 큰 값에 1(현재 노드 자신)을 더해서 반환
+	if (leftHeight > rightHeight) {
+		return leftHeight + 1;
+	}
+	else {
+		return rightHeight + 1;
 	}
 }
 
@@ -72,3 +108,6 @@ int main() {
 
 	return 0;
 }
+
+
+//insert, createNode, height, level 출력, postorder 순회 및 메인함수 fopen_s / fscanf_s EOF 양식 공부

@@ -10,10 +10,9 @@ typedef struct {
 	char name[100];
 } Student;
 
-// 최소 힙 구조체
-typedef struct {
-	Student heap[MAX_SIZE];
-	int size;
+// 최소 힙 구조체 
+Student heap[MAX_SIZE];
+int size;
 } MinHeap;
 
 // 두 학생의 데이터를 교환하는 함수
@@ -98,3 +97,7 @@ int main(void) {
 
 	return 0;
 }
+
+//strcpy_s 사용법 숙지, insert, delete시 최대값 굳이 안찾아도 둘다 비교하고 여기서 i 미리 정해놓고 i가 size보다 큰 동안이라고 하면 더 쉬움
+//fscanf_s 문자열 받는방법 숙지
+//while(fscanf_s(fp, "%d %s", &id, name, (unsigned int)sizeof(name))!=EOF){}

@@ -123,8 +123,24 @@ int main() {
 		DFS(start_vertex);
 		printf("\n");
 	}
-
+	//DFS를 활용한 connected components 개수 찾기
+	for (int i = 1; i <= n; i++) {
+		visited[i] = 0;
+	}
+	int connected_components = 0;
+	for (int i = 1; i <= n; i++) {
+		if (!visited[i]) {
+			DFS(i);
+			connected_components++;
+		}
+	}
+	printf("연결 요소 개수: %d", connected_components);
 	freeGraph();
 
 	return 0;
 }
+
+
+//피라미드 형태 scanf_s 이중포문 요령
+//free할때 다시 NULL 넣어주는것
+//dfs 연결리스트 구현방법

@@ -114,7 +114,7 @@ int main() {
 			int isEdge;
 			fscanf_s(file, "%d", &isEdge);
 			if (isEdge == 1) {
-				addEdge(i, j);
+				addEdge(i, j); //이게 엄청 똑똑한 로직
 			}
 		}
 	}
@@ -149,7 +149,7 @@ int main() {
 	int connected_components = 0;
 	for (int i = 1; i <= n; i++) {
 		if (!visited[i]) {
-			BFS(i, 0);
+			BFS(i, 0);//dfs 활용해도 똑같이 가능
 			connected_components++;
 		}
 	}
@@ -159,3 +159,6 @@ int main() {
 
 	return 0;
 }
+
+//이중 포문 후 addEdge(i,j) i를 2에서 시작해서 별다른 로직없이 바로 입력
+//문제 해결 후엔 visited 초기화시켜주는거 잊지말기
